@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Your Token - Smart Queue System</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body class="customer-page">
+    <div class="container">
+        <div class="header-section">
+            <h1 class="main-title">Smart Queue System</h1>
+            <p class="subtitle">Get your token and skip the wait</p>
+        </div>
+
+        <div class="token-form-card">
+            <h2 class="form-title">Generate Your Token</h2>
+            
+            <form id="tokenForm" class="token-form">
+                <div class="form-group">
+                    <label for="serviceType">Select Service *</label>
+                    <select id="serviceType" name="service_type" required>
+                        <option value="">Choose a service...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="customerName">Your Name (Optional)</label>
+                    <input type="text" id="customerName" name="customer_name" placeholder="Enter your name">
+                </div>
+
+                <div class="form-group">
+                    <label for="customerMobile">Mobile Number (Optional)</label>
+                    <input type="tel" id="customerMobile" name="customer_mobile" placeholder="Enter your mobile number" pattern="[0-9]{10}">
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    <span class="btn-text">Generate Token</span>
+                    <span class="btn-icon">→</span>
+                </button>
+            </form>
+        </div>
+
+        <div id="tokenDisplay" class="token-display-card" style="display: none;">
+            <div class="success-icon">✓</div>
+            <h3 class="success-title">Token Generated Successfully!</h3>
+            
+            <div class="token-info">
+                <div class="token-number-display">
+                    <span class="token-label">Your Token Number</span>
+                    <span id="tokenNumber" class="token-number"></span>
+                </div>
+                
+                <div class="queue-info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Service Type</span>
+                        <span id="serviceTypeDisplay" class="info-value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Queue Position</span>
+                        <span id="queuePosition" class="info-value"></span>
+                    </div>
+                </div>
+            </div>
+
+            <p class="info-message">Please wait for your token to be called. You can view the display board for real-time updates.</p>
+            
+            <button id="newTokenBtn" class="secondary-btn">Generate Another Token</button>
+        </div>
+
+        <div class="footer-links">
+            <a href="display.html" class="link">View Display Board</a>
+            <a href="admin/login.html" class="link">Admin Login</a>
+        </div>
+    </div>
+
+    <script src="js/customer.js"></script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Smart Queue System</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="admin-dashboard-page">
+    <nav class="admin-navbar">
+        <div class="nav-brand">Queue Admin</div>
+        <div class="nav-menu">
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <aside class="sidebar">
+            <div class="sidebar-menu">
+                <a href="#" class="menu-item active" data-section="dashboard">
+                    <span class="menu-icon">📊</span>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+                <a href="#" class="menu-item" data-section="queue">
+                    <span class="menu-icon">🎫</span>
+                    <span class="menu-text">Queue Management</span>
+                </a>
+                <a href="#" class="menu-item" data-section="counters">
+                    <span class="menu-icon">🏢</span>
+                    <span class="menu-text">Counters</span>
+                </a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <!-- Dashboard Section -->
+            <section id="dashboardSection" class="content-section active">
+                <h2 class="section-heading">Dashboard Overview</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">🎫</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Total Tokens Today</div>
+                            <div id="totalTokens" class="stat-value">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">⏳</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Waiting</div>
+                            <div id="waitingTokens" class="stat-value">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">👥</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Being Served</div>
+                            <div id="servingTokens" class="stat-value">0</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-card">
+                        <div class="stat-icon">✅</div>
+                        <div class="stat-info">
+                            <div class="stat-label">Completed</div>
+                            <div id="completedTokens" class="stat-value">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="dashboard-card">
+                        <h3 class="card-title">Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="action-btn" onclick="switchSection('queue')">Manage Queue</button>
+                            <button class="action-btn" onclick="window.open('../display.html', '_blank')">View Display</button>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card">
+                        <h3 class="card-title">Performance Metrics</h3>
+                        <div class="metrics">
+                            <div class="metric-item">
+                                <span class="metric-label">Avg. Service Time</span>
+                                <span id="avgServiceTime" class="metric-value">0 min</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Queue Management Section -->
+            <section id="queueSection" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-heading">Queue Management</h2>
+                    <div class="filter-group">
+                        <select id="statusFilter" class="filter-select">
+                            <option value="">All Status</option>
+                            <option value="waiting">Waiting</option>
+                            <option value="serving">Serving</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                        <button id="refreshTokens" class="refresh-btn">Refresh</button>
+                    </div>
+                </div>
+
+                <div class="tokens-table-container">
+                    <table class="tokens-table">
+                        <thead>
+                            <tr>
+                                <th>Token Number</th>
+                                <th>Service Type</th>
+                                <th>Customer Name</th>
+                                <th>Mobile</th>
+                                <th>Status</th>
+                                <th>Counter</th>
+                                <th>Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tokensTableBody">
+                            <tr>
+                                <td colspan="8" class="empty-row">Loading tokens...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Counters Section -->
+            <section id="countersSection" class="content-section">
+                <div class="section-header">
+                    <h2 class="section-heading">Counter Management</h2>
+                </div>
+
+                <div class="counters-grid" id="countersGrid">
+                    <div class="loading-state">Loading counters...</div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Call Token Modal -->
+    <div id="callTokenModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">Call Token</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="counterSelect">Select Counter</label>
+                    <select id="counterSelect" class="form-control">
+                        <option value="">Choose counter...</option>
+                    </select>
+                </div>
+                <p class="modal-info">Token <strong id="selectedTokenNumber"></strong> will be called to the selected counter.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="cancel-btn" onclick="closeModal()">Cancel</button>
+                <button class="confirm-btn" onclick="confirmCallToken()">Call Token</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/admin.js"></script>
+</body>
+</html>

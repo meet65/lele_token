@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Installation Wizard - Smart Queue System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .wizard-container {
+            background: white;
+            max-width: 600px;
+            width: 100%;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+        
+        .wizard-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .wizard-header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        
+        .wizard-body {
+            padding: 40px;
+        }
+        
+        .step {
+            display: none;
+        }
+        
+        .step.active {
+            display: block;
+        }
+        
+        .step-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #2d3748;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: #5568d3;
+        }
+        
+        .btn-secondary {
+            background: #e2e8f0;
+            color: #2d3748;
+            margin-right: 10px;
+        }
+        
+        .btn-container {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .success-message {
+            background: #d1fae5;
+            color: #065f46;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .error-message {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        
+        .info-box {
+            background: #f7fafc;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .checklist li {
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .checklist li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .progress-bar {
+            height: 6px;
+            background: #e2e8f0;
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="wizard-container">
+        <div class="wizard-header">
+            <h1>🎫 Smart Queue System</h1>
+            <p>Installation Wizard</p>
+        </div>
+        
+        <div class="wizard-body">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 33%"></div>
+            </div>
+            
+            <div id="errorMessage" class="error-message"></div>
+            
+            <!-- Step 1: Welcome -->
+            <div class="step active" id="step1">
+                <h2 class="step-title">Welcome to Smart Queue System</h2>
+                <p style="margin-bottom: 20px;">This wizard will help you set up your queue management system. Please ensure you have completed the following:</p>
+                
+                <ul class="checklist">
+                    <li>Web server (Apache/Nginx) is running</li>
+                    <li>PHP 7.4+ is installed</li>
+                    <li>MySQL 5.7+ is installed</li>
+                    <li>All project files are in the web root directory</li>
+                </ul>
+                
+                <div class="btn-container">
+                    <div></div>
+                    <button class="btn btn-primary" onclick="nextStep(2)">Get Started →</button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Database Configuration -->
+            <div class="step" id="step2">
+                <h2 class="step-title">Database Configuration</h2>
+                <p style="margin-bottom: 20px;">Enter your database connection details:</p>
+                
+                <form id="dbForm">
+                    <div class="form-group">
+                        <label for="dbHost">Database Host</label>
+                        <input type="text" id="dbHost" value="localhost" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dbName">Database Name</label>
+                        <input type="text" id="dbName" value="queue_system" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dbUser">Database Username</label>
+                        <input type="text" id="dbUser" value="root" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="dbPass">Database Password</label>
+                        <input type="password" id="dbPass" placeholder="Leave empty if no password">
+                    </div>
+                </form>
+                
+                <div class="info-box">
+                    <strong>Note:</strong> Make sure to create the database before proceeding. You can create it using phpMyAdmin or MySQL command line.
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn btn-secondary" onclick="prevStep(1)">← Back</button>
+                    <button class="btn btn-primary" onclick="nextStep(3)">Next →</button>
+                </div>
+            </div>
+            
+            <!-- Step 3: Complete -->
+            <div class="step" id="step3">
+                <h2 class="step-title">Installation Complete!</h2>
+                
+                <div class="success-message">
+                    ✓ Installation completed successfully!
+                </div>
+                
+                <p style="margin-bottom: 20px;">Your Smart Queue System is now ready to use.</p>
+                
+                <div class="info-box">
+                    <h3 style="margin-bottom: 15px;">Next Steps:</h3>
+                    <ol style="margin-left: 20px;">
+                        <li style="margin-bottom: 10px;">Import the database schema using phpMyAdmin (database.sql file)</li>
+                        <li style="margin-bottom: 10px;">Update database credentials in <code>config/database.php</code></li>
+                        <li style="margin-bottom: 10px;">Access the customer portal at <code>index.html</code></li>
+                        <li style="margin-bottom: 10px;">Login to admin panel at <code>admin/login.html</code></li>
+                    </ol>
+                </div>
+                
+                <div class="info-box">
+                    <strong>Default Admin Credentials:</strong><br>
+                    Username: <code>admin</code><br>
+                    Password: <code>admin123</code><br>
+                    <em style="color: #991b1b;">⚠️ Please change the password after first login!</em>
+                </div>
+                
+                <div class="btn-container">
+                    <button class="btn btn-secondary" onclick="prevStep(2)">← Back</button>
+                    <button class="btn btn-primary" onclick="window.location.href='index.html'">Go to Portal →</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function nextStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            
+            // Show current step
+            document.getElementById('step' + step).classList.add('active');
+            
+            // Update progress bar
+            const progress = (step / 3) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+        
+        function prevStep(step) {
+            nextStep(step);
+        }
+    </script>
+</body>
+</html>

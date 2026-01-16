@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Display Board - Smart Queue System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="display-page">
+    <div class="display-container">
+        <header class="display-header">
+            <h1 class="display-title">Smart Queue System</h1>
+            <div class="current-time" id="currentTime"></div>
+        </header>
+
+        <div class="display-content">
+            <section class="now-serving-section">
+                <h2 class="section-title">Now Serving</h2>
+                <div id="servingList" class="serving-list">
+                    <div class="empty-state">No tokens being served currently</div>
+                </div>
+            </section>
+
+            <section class="waiting-section">
+                <h2 class="section-title">Waiting Queue</h2>
+                <div id="waitingList" class="waiting-grid">
+                    <div class="empty-state">No tokens waiting</div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="display-footer">
+            <div class="ticker">
+                <span class="ticker-text">Please wait for your token number to be called • Proceed to the designated counter when your number appears • Thank you for your patience</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="js/display.js"></script>
+</body>
+</html>
